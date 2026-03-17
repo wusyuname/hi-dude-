@@ -1,0 +1,326 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    max-width: 900px;
+    width: 100%;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    color: #667eea;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.level-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.level-selector label {
+    font-weight: 600;
+    color: #555;
+}
+
+.level-selector select {
+    padding: 8px 12px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    background: white;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.level-selector select:hover {
+    background: #f8f8ff;
+}
+
+.level-selector select:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+}
+
+.game-wrapper {
+    margin-bottom: 30px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.player-score, .ai-score {
+    flex: 1;
+}
+
+.player-score h2, .ai-score h2 {
+    font-size: 1.2em;
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.player-score p, .ai-score p {
+    font-size: 3em;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.divider {
+    width: 2px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+#gameCanvas {
+    display: block;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: 3px solid #667eea;
+    border-radius: 12px;
+    margin: 0 auto 20px;
+    cursor: none;
+    width: 100%;
+    max-width: 800px;
+}
+
+.controls {
+    background: #f8f8ff;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #e0e0ff;
+}
+
+.controls p {
+    font-size: 0.95em;
+    color: #555;
+    margin: 5px 0;
+}
+
+.controls strong {
+    color: #667eea;
+    font-weight: 600;
+}
+
+.ai-coach-panel {
+    background: #f0f4ff;
+    border-radius: 12px;
+    border: 2px solid #667eea;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.coach-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.coach-header h3 {
+    font-size: 1.2em;
+}
+
+.toggle-btn {
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid white;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.coach-content {
+    padding: 20px;
+    max-height: 500px;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+}
+
+.coach-content.hidden {
+    display: none;
+}
+
+.coach-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #e0e0ff;
+    transition: all 0.3s ease;
+}
+
+.stat:hover {
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+}
+
+.stat .label {
+    display: block;
+    font-size: 0.85em;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.stat .value {
+    display: block;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.coach-tips {
+    margin-bottom: 15px;
+}
+
+.coach-tips h4, .playstyle-analysis h4 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.coach-tips ul {
+    list-style: none;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e0e0ff;
+}
+
+.coach-tips li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0ff;
+    color: #555;
+    font-size: 0.95em;
+}
+
+.coach-tips li:last-child {
+    border-bottom: none;
+}
+
+.coach-tips li:before {
+    content: "✨ ";
+    color: #667eea;
+    margin-right: 5px;
+}
+
+.playstyle-analysis {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e0e0ff;
+}
+
+.playstyle-analysis p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 0.95em;
+}
+
+.game-info {
+    text-align: center;
+    padding: 15px;
+    background: #f0f4ff;
+    border-radius: 8px;
+    border: 1px solid #e0e0ff;
+}
+
+.game-info p {
+    font-size: 1.1em;
+    color: #667eea;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.8em;
+    }
+
+    .level-selector {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .coach-stats {
+        grid-template-columns: 1fr;
+    }
+
+    #gameCanvas {
+        max-width: 100%;
+    }
+
+    .scoreboard {
+        padding: 15px;
+    }
+
+    .player-score p, .ai-score p {
+        font-size: 2em;
+    }
+}
+
+/* Scrollbar styling */
+.coach-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.coach-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.coach-content::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 3px;
+}
+
+.coach-content::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
